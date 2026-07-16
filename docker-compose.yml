@@ -1,0 +1,35 @@
+  services:
+    frijoli-dns-server:
+      build: .  # Busca el Dockerfile en la misma carpeta
+      container_name: frijoli-dns-server
+      networks:
+        red-dns:
+          ipv4_address: 172.23.0.10
+      ports:
+        - "1053:53/tcp"
+        - "1053:53/udp"  
+      volumes:
+        - ./frijoli.diana.com/config/named.conf.local:/etc/bind/named.conf.local
+        - ./frijoli.diana.com/zones:/etc/bind/zones
+      restart: unless-stopped
+    quesitos-dns-server:
+      build: .  # Busca el Dockerfile en la misma carpeta
+      container_name: quesitos-dns-server
+      networks:
+        red-dns:
+          ipv4_address: 172.23.0.30
+      ports:
+        - "2053:53/tcp"
+        - "2053:53/udp"  
+      volumes:
+        - ./quesitos.diana.com/config/named.conf.local:/etc/bind/named.conf.local
+        - ./quesitos.diana.com/zones:/etc/bind/zones
+      restart: unless-stopped
+
+
+  networks:
+    red-dns:
+      ipam:
+        config:
+          - subnet: 172.23.0.0/24
+          

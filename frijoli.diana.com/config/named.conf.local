@@ -1,0 +1,20 @@
+zone "frijoli.diana.com" {
+    type master;
+    file "/etc/bind/zones/db.frijoli.diana.com";
+    allow-query { any; };
+    allow-transfer { 172.23.0.30; };
+    notify yes;
+};
+
+zone "quesitos.diana.com" {
+    type slave;
+    file "/etc/bind/zones/slaves/db.quesitos.diana.com";
+    masters { 172.23.0.30; };
+};
+
+zone "0.23.172.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.172.23.0";
+    allow-transfer { 172.23.0.30; }; # Permitir al esclavo (quesitos)
+};
+

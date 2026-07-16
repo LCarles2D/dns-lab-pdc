@@ -1,0 +1,19 @@
+    zone "quesitos.diana.com" {
+        type master;
+        file "/etc/bind/zones/db.quesitos.diana.com";
+        allow-query { any; };
+        allow-transfer { 172.23.0.10; };
+        notify yes;
+    };
+
+    zone "frijoli.diana.com" {
+        type slave;
+        file "/etc/bind/zones/slaves/db.frijoli.diana.com";
+        primaries { 172.23.0.10; };
+    };
+
+    zone "0.23.172.in-addr.arpa" {
+        type slave;
+        file "/etc/bind/zones/slaves/db.172.23.0";
+        primaries { 172.23.0.10; };
+    };

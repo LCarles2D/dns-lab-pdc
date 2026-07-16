@@ -1,0 +1,13 @@
+$TTL 86400
+@   IN  SOA  dns-frijoli.diana.com. charlesuwuc@gmail.com (
+        2026041601 ; Serial
+        3600       ; Refresh
+        1800       ; Retry
+        604800     ; Expire
+        86400 )    ; Minimum TTL
+
+    IN  NS   dns-frijoli.diana.com.
+    IN  NS   dns-quesitos.diana.com.
+
+10  IN  PTR  frijoli.diana.com.
+30  IN  PTR  quesitos.diana.com.
